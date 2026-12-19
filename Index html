@@ -1,0 +1,168 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Deriv Pro Signals</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:#0b1220;
+ color:white;
+ font-family:Arial,sans-serif;
+}
+header{
+ background:#14243a;
+ padding:22px 15px;
+ text-align:center;
+ border-bottom:2px solid #00d9a5;
+}
+header h1{color:#00d9a5;margin:0}
+header p{color:#aab8ca}
+.container{max-width:950px;margin:auto;padding:18px}
+h2{color:#00d9a5}
+.stats{
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:12px;
+}
+.card{
+ background:#17263b;
+ border:1px solid #2b405b;
+ padding:16px;
+ border-radius:12px;
+ margin-bottom:14px;
+}
+.stat{font-size:23px;font-weight:bold;color:#00d9a5}
+select,button{
+ padding:12px;
+ border-radius:8px;
+ border:none;
+ width:100%;
+ margin:7px 0;
+ font-size:15px;
+}
+select{background:#243750;color:white}
+button{
+ background:#00d9a5;
+ color:#071a18;
+ font-weight:bold;
+ cursor:pointer;
+}
+.signal{border-left:4px solid #00d9a5}
+.buy{color:#00e6a0;font-weight:bold}
+.sell{color:#ff6868;font-weight:bold}
+.note{color:#aab8ca;font-size:13px}
+footer{text-align:center;padding:25px;color:#9aabc0}
+@media(min-width:650px){
+ .stats{grid-template-columns:repeat(4,1fr)}
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1>DERIV PRO SIGNALS</h1>
+<p>Smart Market Analysis Dashboard</p>
+</header>
+
+<div class="container">
+
+<h2>Welcome Trader 👋</h2>
+<p class="note">Your Deriv market analysis platform</p>
+
+<div class="stats">
+<div class="card">
+<p>Markets</p>
+<div class="stat">10+</div>
+</div>
+<div class="card">
+<p>Strategies</p>
+<div class="stat">4</div>
+</div>
+<div class="card">
+<p>Platform</p>
+<div class="stat">LIVE*</div>
+</div>
+<div class="card">
+<p>Analysis</p>
+<div class="stat">Ready</div>
+</div>
+</div>
+
+<div class="card">
+<h2>Choose Volatility Index</h2>
+<select id="market">
+<option>Volatility 10 Index</option>
+<option>Volatility 25 Index</option>
+<option>Volatility 50 Index</option>
+<option>Volatility 75 Index</option>
+<option>Volatility 100 Index</option>
+<option>Volatility 10 (1s) Index</option>
+<option>Volatility 25 (1s) Index</option>
+<option>Volatility 50 (1s) Index</option>
+<option>Volatility 75 (1s) Index</option>
+<option>Volatility 100 (1s) Index</option>
+</select>
+
+<h2>Choose Strategy</h2>
+<select id="strategy">
+<option>Matches</option>
+<option>Differs</option>
+<option>Over</option>
+<option>Under</option>
+<option>Even</option>
+<option>Odd</option>
+<option>Rise</option>
+<option>Fall</option>
+</select>
+
+<button onclick="analyse()">ANALYSE MARKET</button>
+</div>
+
+<div class="card signal">
+<h2>Signal Results</h2>
+<p id="result">Select market and strategy to begin.</p>
+<p class="note">
+No live signal has been generated yet.
+Connect Deriv API for real market analysis.
+</p>
+</div>
+
+<div class="card">
+<h2>Trading History</h2>
+<p id="history">No trading history yet.</p>
+</div>
+
+<div class="card">
+<h2>Risk Management</h2>
+<p>Always manage your stake and risk.</p>
+<p class="note">
+No signal guarantees a winning trade.
+Check the actual Deriv payout before trading.
+</p>
+</div>
+
+</div>
+
+<footer>
+© 2026 DERIV PRO SIGNALS
+</footer>
+
+<script>
+function analyse(){
+ const market=document.getElementById("market").value;
+ const strategy=document.getElementById("strategy").value;
+ document.getElementById("result").innerHTML=
+ "<b>"+market+"</b><br><br>"+
+ "<b>Strategy:</b> "+strategy+
+ "<br><br>Waiting for live Deriv API connection.";
+ document.getElementById("history").innerText=
+ "Analysis requested: "+market+" - "+strategy;
+}
+</script>
+
+</body>
+</html>
